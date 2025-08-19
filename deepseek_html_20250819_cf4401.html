@@ -69,7 +69,6 @@
       font-weight: 400;
     }
 
-    /* Стили для графического циферблата */
     .analog-clock {
       width: 200px;
       height: 200px;
@@ -215,14 +214,11 @@
       const remainingSeconds = hours * 3600 + minutes * 60 + seconds;
       const progressPercentage = ((totalSecondsInWorkDay - remainingSeconds) / totalSecondsInWorkDay) * 100;
 
-      // Обновляем цифровой циферблат
       clockElement.textContent = 
         `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 
-      // Обновляем графический циферблат
       progressIndicator.style.setProperty('--progress', `${progressPercentage}%`);
 
-      // Показываем активный циферблат
       if (isAnalogMode && isWorkingTime) {
         analogClockElement.classList.remove('hidden');
         clockElement.classList.add('hidden');
@@ -256,7 +252,6 @@
           clockElement.classList.remove('hidden');
         }
       } else {
-        // Если не рабочее время, оставляем цифровой режим
         isAnalogMode = false;
         toggleButton.textContent = 'Переключить на графический';
         analogClockElement.classList.add('hidden');
@@ -265,11 +260,10 @@
       }
     }
 
-    // Инициализация
     toggleButton.addEventListener('click', toggleClockMode);
     setInterval(updateClock, 1000);
-    updateClock(); // Первоначальный вызов
-    updateDateTime(); // Отдельно обновляем дату сразу
+    updateClock();
+    updateDateTime();
   </script>
 </body>
 </html>
